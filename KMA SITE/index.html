@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KMA Trade | Plywood, Cardboard & Fuel Briquettes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: '#0F766E',
+              greenLight: '#14B8A6',
+              blue: '#1E3A8A',
+              azure: '#0284C7',
+              azureLight: '#38BDF8',
+              dark: '#0B1F33',
+              sand: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'Cairo', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+            chinese: ['Noto Sans SC', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', 'Noto Sans SC', 'Cairo', sans-serif; }
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
+    html[lang="zh"] body { font-family: 'Noto Sans SC', sans-serif; }
+
+    /* Plywood SVG texture backgrounds */
+    .ply-b1 {
+      background-color: #E9D8B8;
+      background-image:
+        radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.45), transparent 45%),
+        radial-gradient(ellipse at 70% 75%, rgba(180,140,95,0.28), transparent 50%),
+        repeating-linear-gradient(115deg, rgba(170,130,85,0.13) 0px, rgba(170,130,85,0.13) 3px, transparent 3px, transparent 18px),
+        repeating-radial-gradient(circle at 20% 40%, rgba(150,110,70,0.12) 0px, transparent 14px);
+    }
+    .ply-bb2 {
+      background-color: #EFE2C8;
+      background-image:
+        radial-gradient(ellipse at 60% 30%, rgba(255,255,255,0.5), transparent 50%),
+        repeating-linear-gradient(90deg, rgba(165,130,90,0.10) 0px, rgba(165,130,90,0.10) 2px, transparent 2px, transparent 24px);
+    }
+    .ply-cp3 {
+      background-color: #EAD7B2;
+      background-image:
+        radial-gradient(circle at 25% 35%, rgba(110,75,40,0.35) 0 4px, transparent 5px),
+        radial-gradient(circle at 72% 22%, rgba(110,75,40,0.32) 0 5px, transparent 6px),
+        radial-gradient(circle at 42% 72%, rgba(110,75,40,0.35) 0 4px, transparent 5px),
+        radial-gradient(circle at 85% 68%, rgba(110,75,40,0.30) 0 5px, transparent 6px),
+        radial-gradient(circle at 15% 82%, rgba(110,75,40,0.28) 0 4px, transparent 5px),
+        repeating-linear-gradient(100deg, rgba(160,120,75,0.12) 0px, rgba(160,120,75,0.12) 3px, transparent 3px, transparent 20px);
+    }
+    .ply-c4 {
+      background-color: #DFC89E;
+      background-image:
+        linear-gradient(90deg, rgba(100,65,30,0.42) 0 6px, transparent 7px),
+        linear-gradient(90deg, rgba(100,65,30,0.38) 0 10px, transparent 11px),
+        linear-gradient(90deg, rgba(100,65,30,0.45) 0 14px, transparent 15px),
+        repeating-linear-gradient(88deg, rgba(130,90,50,0.15) 0px, rgba(130,90,50,0.15) 4px, transparent 4px, transparent 16px);
+      background-position: 18% 0, 58% 0, 84% 0, 0 0;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    }
+    .briquette-card {
+      background: radial-gradient(circle at 50% 35%, #F5E6C8, #D2B07A 70%, #A9814C 100%);
+    }
+    .hero-overlay {
+      background: linear-gradient(120deg, rgba(11,31,51,0.92) 0%, rgba(15,118,110,0.84) 55%, rgba(2,132,199,0.72) 100%);
+    }
+    html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+    .lang-btn.active { background-color: #0F766E; color: #fff; }
+    .fade-up { transition: all .25s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/90 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-3 min-w-0">
+        <!-- SVG Logo: wave + plywood/briquette -->
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="64" height="64" rx="14" fill="#0F766E"/>
+          <path d="M10 40c8-7 14-7 22-1s14 6 22-1v12H10V40z" fill="#38BDF8" opacity="0.9"/>
+          <path d="M10 32c8-7 14-7 22-1s14 6 22-1v7c-8 7-14 7-22 1s-14-6-22 1v-7z" fill="#1E3A8A" opacity="0.85"/>
+          <rect x="17" y="14" width="14" height="14" rx="2" fill="#FDE68A" transform="rotate(-8 17 14)"/>
+          <rect x="33" y="13" width="14" height="14" rx="2" fill="#FCD34D" transform="rotate(7 33 13)"/>
+        </svg>
+        <div class="leading-tight min-w-0">
+          <div class="font-extrabold text-brand-dark text-sm sm:text-base truncate" data-i18n="companyShort">Kronstadt Maritime Agency LLC</div>
+          <div class="text-[11px] sm:text-xs text-brand-green font-semibold tracking-wide uppercase truncate" data-i18n="companySub">Plywood · Cardboard · Fuel Briquettes</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#products" class="hover:text-brand-green transition" data-i18n="navProducts">Products</a>
+        <a href="#plywood" class="hover:text-brand-green transition" data-i18n="navPlywood">Plywood</a>
+        <a href="#briquettes" class="hover:text-brand-green transition" data-i18n="navBriquettes">Fuel Briquettes</a>
+        <a href="#cardboard" class="hover:text-brand-green transition" data-i18n="navCardboard">Cardboard</a>
+        <a href="#logistics" class="hover:text-brand-green transition" data-i18n="navLogistics">Logistics</a>
+        <a href="#contacts" class="hover:text-brand-green transition" data-i18n="navContacts">Contacts</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold">
+          <button onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-1.5 rounded-md transition">EN</button>
+          <button onclick="setLang('ru')" data-lang="ru" class="lang-btn px-2 py-1.5 rounded-md transition">RU</button>
+          <button onclick="setLang('zh')" data-lang="zh" class="lang-btn px-2 py-1.5 rounded-md transition">中文</button>
+          <button onclick="setLang('ar')" data-lang="ar" class="lang-btn px-2 py-1.5 rounded-md transition">العربية</button>
+        </div>
+        <a href="#inquiry" class="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brand-green text-white text-sm font-semibold hover:bg-teal-800 transition shadow-sm" data-i18n="ctaPrice">Request Price</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(115deg, #fff 0 2px, transparent 2px 28px);"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-white">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide uppercase mb-5" data-i18n="heroBadge">
+          Waste-free production · Worldwide delivery
+        </span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-5" data-i18n="heroTitle">
+          Russian Plywood, Cardboard & RUF Fuel Briquettes from 100% Birch
+        </h1>
+        <p class="text-base sm:text-lg text-sky-50/90 mb-8 max-w-2xl" data-i18n="heroDesc">
+          Kronstadt Maritime Agency supplies export-grade plywood, cardboard and compressed fuel briquettes made from sawdust, shavings and veneer chips — no chemical additives. Terms are tailored to each batch, prepayment, delivery worldwide.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#plywood" class="px-6 py-3.5 rounded-xl bg-brand-azureLight text-brand-dark font-bold hover:bg-sky-300 transition shadow-lg" data-i18n="heroBtnPlywood">Explore Plywood</a>
+          <a href="#briquettes" class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/30 font-semibold hover:bg-white/20 transition" data-i18n="heroBtnBriquettes">Fuel Briquettes</a>
+          <a href="#inquiry" class="px-6 py-3.5 rounded-xl bg-brand-green font-semibold hover:bg-teal-800 transition" data-i18n="heroBtnInquiry">Send Inquiry</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/20">
+          <div>
+            <div class="text-2xl font-extrabold">3–36 mm</div>
+            <div class="text-xs text-sky-100/80" data-i18n="statThickness">Plywood thickness range</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold">100%</div>
+            <div class="text-xs text-sky-100/80" data-i18n="statBirch">Birch briquettes</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold">3900–4900</div>
+            <div class="text-xs text-sky-100/80" data-i18n="statCalorific">kcal/kg calorific value</div>
+          </div>
+          <div>
+            <div class="text-2xl font-extrabold">&lt; 1%</div>
+            <div class="text-xs text-sky-100/80" data-i18n="statAsh">Ash content</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS OVERVIEW -->
+  <section id="products" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mb-3" data-i18n="productsTitle">Our Products</h2>
+        <p class="text-slate-600" data-i18n="productsDesc">Three core product lines supplied from Russia to customers worldwide.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="#plywood" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition bg-white">
+          <div class="h-44 ply-b1 relative">
+            <span class="absolute top-4 left-4 bg-brand-dark/85 text-white text-xs font-bold px-3 py-1 rounded-full">01</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg text-brand-dark mb-2" data-i18n="cardPlyTitle">Plywood</h3>
+            <p class="text-sm text-slate-600 mb-4" data-i18n="cardPlyDesc">Interior (Int.) water-resistant and Exterior (Ext.) enhanced water resistivity. Grades B, BB, CP, C. Full formats and Scarf Joint.</p>
+            <span class="text-brand-green font-semibold text-sm group-hover:underline" data-i18n="learnMore">Learn more →</span>
+          </div>
+        </a>
+        <a href="#briquettes" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition bg-white">
+          <div class="h-44 briquette-card relative flex items-center justify-center">
+            <div class="grid grid-cols-3 gap-2 opacity-90">
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+              <span class="w-12 h-7 rounded bg-amber-900/70"></span>
+            </div>
+            <span class="absolute top-4 left-4 bg-brand-dark/85 text-white text-xs font-bold px-3 py-1 rounded-full">02</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg text-brand-dark mb-2" data-i18n="cardBriqTitle">Fuel Briquettes</h3>
+            <p class="text-sm text-slate-600 mb-4" data-i18n="cardBriqDesc">RUF-style compressed bricks made of 100% birch sawdust and veneer chips. 10 kg packs, 0.96 t pallet.</p>
+            <span class="text-brand-green font-semibold text-sm group-hover:underline" data-i18n="learnMore">Learn more →</span>
+          </div>
+        </a>
+        <a href="#cardboard" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl transition bg-white">
+          <div class="h-44 bg-gradient-to-br from-slate-200 via-sky-100 to-teal-100 relative flex items-center justify-center">
+            <div class="w-24 h-16 rounded bg-sky-900/15 border border-sky-900/20"></div>
+            <span class="absolute top-4 left-4 bg-brand-dark/85 text-white text-xs font-bold px-3 py-1 rounded-full">03</span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-bold text-lg text-brand-dark mb-2" data-i18n="cardBoardTitle">Cardboard</h3>
+            <p class="text-sm text-slate-600 mb-4" data-i18n="cardBoardDesc">KAMA FBB, Pharma, Strong, Bright and linerboard. Density 170–380 g/m², rolls and sheets.</p>
+            <span class="text-brand-green font-semibold text-sm group-hover:underline" data-i18n="learnMore">Learn more →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLYWOOD SECTION -->
+  <section id="plywood" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-brand-green font-bold text-sm uppercase tracking-wider" data-i18n="plyEyebrow">Plywood Catalogue</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1 mb-3" data-i18n="plyTitle">Plywood produced in the North of Russia</h2>
+          <p class="text-slate-600" data-i18n="plyDesc">Two moisture-resistance classes and four export grades in accordance with TU 5511-009-05807233-2017.</p>
+        </div>
+        <a href="#inquiry" class="inline-flex px-5 py-3 rounded-xl bg-brand-green text-white font-semibold hover:bg-teal-800 transition" data-i18n="plyCta">Request Plywood Quote</a>
+      </div>
+
+      <!-- Types -->
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <div class="rounded-2xl bg-white p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-teal-100 text-brand-green flex items-center justify-center font-bold">Int.</span>
+            <h3 class="font-bold text-lg text-brand-dark" data-i18n="plyIntTitle">Interior (Int.) — Water-resistant plywood</h3>
+          </div>
+          <p class="text-sm text-slate-600" data-i18n="plyIntDesc">Suitable for interior applications where moderate moisture resistance is required: furniture, interior finishing, packaging.</p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-xl bg-sky-100 text-brand-azure flex items-center justify-center font-bold">Ext.</span>
+            <h3 class="font-bold text-lg text-brand-dark" data-i18n="plyExtTitle">Exterior (Ext.) — Enhanced water resistivity</h3>
+          </div>
+          <p class="text-sm text-slate-600" data-i18n="plyExtDesc">Plywood with enhanced water resistivity for construction, formwork, exterior and high-humidity applications.</p>
+        </div>
+      </div>
+
+      <!-- Sizes & thicknesses -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden mb-12">
+        <div class="p-6 border-b border-slate-200">
+          <h3 class="font-bold text-lg text-brand-dark" data-i18n="sizesTitle">Sizes and thicknesses</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-start">
+            <thead class="bg-slate-100 text-slate-700">
+              <tr>
+                <th class="py-3 px-4 text-start font-semibold" data-i18n="thFormat">Format</th>
+                <th class="py-3 px-4 text-start font-semibold" data-i18n="thSizes">Sheet size, mm</th>
+                <th class="py-3 px-4 text-start font-semibold" data-i18n="thThickness">Thickness, mm</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-3 px-4 font-medium" data-i18n="fmtFull1">Full format</td>
+                <td class="py-3 px-4">1525 × 1525; 1830 × 1525</td>
+                <td class="py-3 px-4">3 – 36</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium" data-i18n="fmtFull2">Full format</td>
+                <td class="py-3 px-4">1525 × 2440; 1525 × 3050</td>
+                <td class="py-3 px-4">6, 9, 12, 15, 18, 21</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium" data-i18n="fmtScarf">Scarf Joint*</td>
+                <td class="py-3 px-4">2440 × 1525; 2950 × 1525; 3050 × 1525</td>
+                <td class="py-3 px-4">6, 9, 12, 15, 18, 21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-5 bg-sky-50 text-xs sm:text-sm text-slate-600 border-t border-slate-200">
+          <strong data-i18n="scarfStrong">* Scarf Joint plywood</strong> —
+          <span data-i18n="scarfDesc">plywood glued out of one or more layers of scarf joint veneer. Scarf joint veneer is veneer passed the edge milling across the fibers while applying glue to one of the chamfers, glued together in continuous type veneer, and cut to any length needed.</span>
+        </div>
+      </div>
+
+      <!-- Grades -->
+      <h3 class="font-bold text-xl text-brand-dark mb-6" data-i18n="gradesTitle">Export grades (B, BB, CP, C) — TU 5511-009-05807233-2017</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div class="h-40 ply-b1"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-extrabold text-lg text-brand-dark">B / 1</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded bg-teal-50 text-brand-green" data-i18n="gradeBest">Premium</span>
+            </div>
+            <p class="text-xs text-slate-600" data-i18n="gradeBDesc">Highest export grade: clean face, minimal knots, suitable for painting, furniture and finishing.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div class="h-40 ply-bb2"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-extrabold text-lg text-brand-dark">BB / 2</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded bg-sky-50 text-brand-azure" data-i18n="gradeHigh">High</span>
+            </div>
+            <p class="text-xs text-slate-600" data-i18n="gradeBBDesc">High export grade with small, limited knots and repairs; widely used in furniture and construction.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div class="h-40 ply-cp3"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-extrabold text-lg text-brand-dark">CP / 3</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded bg-amber-50 text-amber-700" data-i18n="gradeStd">Standard</span>
+            </div>
+            <p class="text-xs text-slate-600" data-i18n="gradeCPDesc">Standard export grade with visible knots and repairs; for construction, formwork, packaging and rough work.</p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+          <div class="h-40 ply-c4"></div>
+          <div class="p-5">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="font-extrabold text-lg text-brand-dark">C / 4</h4>
+              <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-100 text-slate-700" data-i18n="gradeEco">Economy</span>
+            </div>
+            <p class="text-xs text-slate-600" data-i18n="gradeCDesc">Economy grade with open knots and repairs; suitable for hidden structures, crating and industrial use.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIQUETTES SECTION -->
+  <section id="briquettes" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <span class="text-brand-green font-bold text-sm uppercase tracking-wider" data-i18n="briqEyebrow">Fuel Briquettes</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1 mb-4" data-i18n="briqTitle">RUF-style birch fuel briquettes</h2>
+          <p class="text-slate-600 mb-5" data-i18n="briqDesc">
+            Compressed solid fuel made from sawdust, wood shavings and veneer chips, bonded together under high pressure and temperature without any chemical additives. The compression creates dense, uniform blocks with consistent shape.
+          </p>
+          <div class="bg-teal-50 border border-teal-200 rounded-2xl p-5 mb-6">
+            <div class="text-sm font-bold text-brand-green mb-1" data-i18n="briqCompTitle">Composition</div>
+            <div class="text-brand-dark font-semibold" data-i18n="briqCompVal">100% birch</div>
+          </div>
+          <ul class="space-y-2 text-sm text-slate-700 mb-6">
+            <li class="flex gap-2"><span class="text-brand-green font-bold">✓</span> <span data-i18n="briqFeat1">Compact and easy to store — uniform shape, easier to stack than firewood.</span></li>
+            <li class="flex gap-2"><span class="text-brand-green font-bold">✓</span> <span data-i18n="briqFeat2">Consistent quality — stable characteristics from batch to batch.</span></li>
+            <li class="flex gap-2"><span class="text-brand-green font-bold">✓</span> <span data-i18n="briqFeat3">Environmentally friendly fuel source.</span></li>
+          </ul>
+          <a href="#inquiry" class="inline-flex px-5 py-3 rounded-xl bg-brand-green text-white font-semibold hover:bg-teal-800 transition" data-i18n="briqCta">Request Briquettes Quote</a>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm briquette-card p-6">
+            <div class="grid grid-cols-4 gap-3">
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+              <div class="h-10 rounded bg-amber-900/65"></div>
+            </div>
+            <div class="text-center text-xs font-semibold text-amber-950 mt-4" data-i18n="briqVisualLabel">RUF-style rectangular bricks · 12 pcs / 10 kg pack</div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 overflow-hidden">
+            <table class="w-full text-sm">
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr><td class="py-3 px-4 text-slate-600" data-i18n="briqAshLabel">Ash content</td><td class="py-3 px-4 font-bold text-brand-dark">&lt; 1%</td></tr>
+                <tr><td class="py-3 px-4 text-slate-600" data-i18n="briqMoistLabel">Moisture content</td><td class="py-3 px-4 font-bold text-brand-dark">&lt; 12%</td></tr>
+                <tr><td class="py-3 px-4 text-slate-600" data-i18n="briqCalLabel">Calorific value</td><td class="py-3 px-4 font-bold text-brand-dark">3900–4900 kcal/kg</td></tr>
+                <tr><td class="py-3 px-4 text-slate-600" data-i18n="briqPackLabel">Packaging</td><td class="py-3 px-4 font-bold text-brand-dark" data-i18n="briqPackVal">12 briquettes / 10 kg (±10%)</td></tr>
+                <tr><td class="py-3 px-4 text-slate-600" data-i18n="briqPalletLabel">Pallet</td><td class="py-3 px-4 font-bold text-brand-dark" data-i18n="briqPalletVal">96 packs = 0.96 t</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm text-slate-700">
+            <div class="font-bold text-brand-dark mb-2" data-i18n="briqAppsTitle">Applications</div>
+            <p data-i18n="briqAppsDesc">Solid-fuel boilers, brick / metal / sauna stoves, fireplaces, picnics, fishing and camping, kazan stoves, industrial steam boilers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDBOARD SECTION -->
+  <section id="cardboard" class="py-16 lg:py-24 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-brand-green font-bold text-sm uppercase tracking-wider" data-i18n="boardEyebrow">Cardboard</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1 mb-3" data-i18n="boardTitle">KAMA and linerboard cardboard</h2>
+        <p class="text-slate-600" data-i18n="boardDesc">Cardboard for food and pharma packaging, laminating, corrugated boxes and industrial converting.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <h3 class="font-bold text-brand-dark mb-2">KAMA FBB / Pharma</h3>
+          <p class="text-sm text-slate-600" data-i18n="board1Desc">Coated folding boxboard for food, pharmaceutical and cosmetic packaging. Density 170–380 g/m², rolls and sheets.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <h3 class="font-bold text-brand-dark mb-2">KAMA Strong / Bright</h3>
+          <p class="text-sm text-slate-600" data-i18n="board2Desc">High-strength and high-brightness board for demanding packaging, lamination and printing.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <h3 class="font-bold text-brand-dark mb-2">Linerboard</h3>
+          <p class="text-sm text-slate-600" data-i18n="board3Desc">Kraft liner and testliner for corrugated boxes and industrial packaging. Rolls and sheets, 190–380 g/m².</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGISTICS -->
+  <section id="logistics" class="py-16 lg:py-24 bg-brand-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3" data-i18n="logTitle">Logistics and Terms</h2>
+        <p class="text-sky-100/80" data-i18n="logDesc">We supply worldwide. Delivery terms, lead times and pricing are determined individually for each customer and each batch.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-brand-azureLight font-bold text-sm mb-1" data-i18n="log1T">Geography</div>
+          <div class="font-semibold" data-i18n="log1V">Worldwide delivery</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-brand-azureLight font-bold text-sm mb-1" data-i18n="log2T">Payment</div>
+          <div class="font-semibold" data-i18n="log2V">Prepayment</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-brand-azureLight font-bold text-sm mb-1" data-i18n="log3T">Terms & lead time</div>
+          <div class="font-semibold" data-i18n="log3V">Individual per batch</div>
+        </div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+          <div class="text-brand-azureLight font-bold text-sm mb-1" data-i18n="log4T">Production</div>
+          <div class="font-semibold" data-i18n="log4V">Waste-free cycle: plywood, cardboard, briquettes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INQUIRY FORM -->
+  <section id="inquiry" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-10">
+        <div class="lg:col-span-2">
+          <span class="text-brand-green font-bold text-sm uppercase tracking-wider" data-i18n="formEyebrow">Inquiry</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mt-1 mb-4" data-i18n="formTitle">Request a price for your batch</h2>
+          <p class="text-slate-600 mb-6" data-i18n="formDesc">Fill in the product parameters below. We will reply with an individual offer, lead time and delivery terms.</p>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-sm space-y-2 text-slate-700">
+            <div><strong data-i18n="formNote1">Required fields:</strong> <span data-i18n="formNote1v">product, thickness, interior/exterior, sanded/unsanded, sheet size, volume, number of sheets.</span></div>
+            <div><strong data-i18n="formNote2">Response:</strong> <span data-i18n="formNote2v">by email, WhatsApp, Telegram or WeChat.</span></div>
+          </div>
+        </div>
+
+        <form id="inquiryForm" class="lg:col-span-3 bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5" onsubmit="submitInquiry(event)">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fProduct">Product *</span>
+              <select required name="product" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+                <option value="Plywood" data-i18n="optPlywood">Plywood</option>
+                <option value="Fuel Briquettes" data-i18n="optBriq">Fuel Briquettes</option>
+                <option value="Cardboard" data-i18n="optBoard">Cardboard</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fThickness">Thickness *</span>
+              <input required name="thickness" placeholder="e.g. 6, 9, 12, 15, 18, 21 mm" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" data-i18n-placeholder="phThickness" />
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fUse">Interior / Exterior *</span>
+              <select required name="use" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+                <option value="Interior (Int.)" data-i18n="optInt">Interior (Int.) — water-resistant</option>
+                <option value="Exterior (Ext.)" data-i18n="optExt">Exterior (Ext.) — enhanced water resistivity</option>
+                <option value="N/A (briquettes / cardboard)" data-i18n="optNA">N/A (briquettes / cardboard)</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fSurface">Sanded / Unsanded *</span>
+              <select required name="surface" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+                <option value="Sanded (S)" data-i18n="optSanded">Sanded</option>
+                <option value="Unsanded (N)" data-i18n="optUnsanded">Unsanded</option>
+                <option value="N/A" data-i18n="optNA2">N/A</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fSize">Sheet size *</span>
+              <select required name="size" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+                <option value="1525×1525" data-i18n="optSize1">1525 × 1525 mm</option>
+                <option value="1830×1525" data-i18n="optSize2">1830 × 1525 mm</option>
+                <option value="1525×2440" data-i18n="optSize3">1525 × 2440 mm</option>
+                <option value="1525×3050" data-i18n="optSize4">1525 × 3050 mm</option>
+                <option value="Scarf Joint 2440×1525" data-i18n="optSize5">Scarf Joint 2440 × 1525 mm</option>
+                <option value="Scarf Joint 2950×1525" data-i18n="optSize6">Scarf Joint 2950 × 1525 mm</option>
+                <option value="Scarf Joint 3050×1525" data-i18n="optSize7">Scarf Joint 3050 × 1525 mm</option>
+                <option value="N/A" data-i18n="optNA3">N/A</option>
+              </select>
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fVolume">Volume (m³ / tonnes) *</span>
+              <input required name="volume" placeholder="e.g. 50 m³ or 20 t" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" data-i18n-placeholder="phVolume" />
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fSheets">Number of sheets *</span>
+              <input required name="sheets" type="number" min="1" placeholder="e.g. 1200" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" data-i18n-placeholder="phSheets" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fGrade">Grade (for plywood)</span>
+              <select name="grade" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+                <option value="B / 1">B / 1</option>
+                <option value="BB / 2">BB / 2</option>
+                <option value="CP / 3">CP / 3</option>
+                <option value="C / 4">C / 4</option>
+                <option value="N/A" data-i18n="optNA4">N/A</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fName">Your name *</span>
+              <input required name="name" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+            </label>
+            <label class="block">
+              <span class="text-xs font-semibold text-slate-700" data-i18n="fContact">Email / Phone / Messenger *</span>
+              <input required name="contact" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-700" data-i18n="fCountry">Destination country / port</span>
+            <input name="destination" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green" />
+          </label>
+
+          <label class="block">
+            <span class="text-xs font-semibold text-slate-700" data-i18n="fMessage">Additional message</span>
+            <textarea name="message" rows="3" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green"></textarea>
+          </label>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-green text-white font-bold hover:bg-teal-800 transition shadow-sm" data-i18n="fSubmit">Send Inquiry</button>
+          <p id="formStatus" class="hidden text-sm font-semibold text-teal-700 bg-teal-50 border border-teal-200 rounded-xl p-3"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="py-16 lg:py-24 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark mb-8" data-i18n="contactsTitle">Contacts</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <div class="text-xs font-bold uppercase text-brand-green mb-2" data-i18n="cPhones">Phones</div>
+          <div class="space-y-1 font-semibold text-brand-dark">
+            <a href="tel:+79111413358" class="block hover:text-brand-green">+7 911 141 33 58</a>
+            <a href="tel:+79213155399" class="block hover:text-brand-green">+7 921 31 55 3 99</a>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <div class="text-xs font-bold uppercase text-brand-green mb-2" data-i18n="cEmail">Email</div>
+          <a href="mailto:kronagent@gmail.com" class="font-semibold text-brand-dark hover:text-brand-green break-all">kronagent@gmail.com</a>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <div class="text-xs font-bold uppercase text-brand-green mb-2" data-i18n="cMessengers">WhatsApp / Telegram / WeChat</div>
+          <div class="space-y-1 text-sm font-semibold text-brand-dark">
+            <div>WhatsApp / Telegram: <a href="https://wa.me/79111413358" class="hover:text-brand-green">+7 911 141 33 58</a></div>
+            <div>WeChat ID: <span class="select-all">wxid_h2ycp7cghs4d22</span></div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6">
+          <div class="text-xs font-bold uppercase text-brand-green mb-2" data-i18n="cAddress">Legal address</div>
+          <div class="text-sm text-slate-700" data-i18n="cAddressVal">197760, Saint Petersburg, Kronstadt, Lenin Ave., 12</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-dark text-sky-100/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between gap-4 text-sm">
+      <div>
+        <div class="font-bold text-white" data-i18n="companyFull">Kronstadt Maritime Agency LLC</div>
+        <div class="text-xs mt-1" data-i18n="footerNote">Plywood, cardboard and RUF birch fuel briquettes. Worldwide delivery, prepayment, individual terms.</div>
+      </div>
+      <div class="text-xs" data-i18n="footerRights">© 2026 KMA Trade. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        companyShort: "Kronstadt Maritime Agency LLC",
+        companySub: "Plywood · Cardboard · Fuel Briquettes",
+        companyFull: "Kronstadt Maritime Agency LLC",
+        navProducts: "Products", navPlywood: "Plywood", navBriquettes: "Fuel Briquettes",
+        navCardboard: "Cardboard", navLogistics: "Logistics", navContacts: "Contacts",
+        ctaPrice: "Request Price",
+        heroBadge: "Waste-free production · Worldwide delivery",
+        heroTitle: "Russian Plywood, Cardboard & RUF Fuel Briquettes from 100% Birch",
+        heroDesc: "Kronstadt Maritime Agency supplies export-grade plywood, cardboard and compressed fuel briquettes made from sawdust, shavings and veneer chips — no chemical additives. Terms are tailored to each batch, prepayment, delivery worldwide.",
+        heroBtnPlywood: "Explore Plywood", heroBtnBriquettes: "Fuel Briquettes", heroBtnInquiry: "Send Inquiry",
+        statThickness: "Plywood thickness range", statBirch: "Birch briquettes",
+        statCalorific: "kcal/kg calorific value", statAsh: "Ash content",
+        productsTitle: "Our Products", productsDesc: "Three core product lines supplied from Russia to customers worldwide.",
+        cardPlyTitle: "Plywood", cardPlyDesc: "Interior (Int.) water-resistant and Exterior (Ext.) enhanced water resistivity. Grades B, BB, CP, C. Full formats and Scarf Joint.",
+        cardBriqTitle: "Fuel Briquettes", cardBriqDesc: "RUF-style compressed bricks made of 100% birch sawdust and veneer chips. 10 kg packs, 0.96 t pallet.",
+        cardBoardTitle: "Cardboard", cardBoardDesc: "KAMA FBB, Pharma, Strong, Bright and linerboard. Density 170–380 g/m², rolls and sheets.",
+        learnMore: "Learn more →",
+        plyEyebrow: "Plywood Catalogue", plyTitle: "Plywood produced in the North of Russia",
+        plyDesc: "Two moisture-resistance classes and four export grades in accordance with TU 5511-009-05807233-2017.",
+        plyCta: "Request Plywood Quote",
+        plyIntTitle: "Interior (Int.) — Water-resistant plywood",
+        plyIntDesc: "Suitable for interior applications where moderate moisture resistance is required: furniture, interior finishing, packaging.",
+        plyExtTitle: "Exterior (Ext.) — Enhanced water resistivity",
+        plyExtDesc: "Plywood with enhanced water resistivity for construction, formwork, exterior and high-humidity applications.",
+        sizesTitle: "Sizes and thicknesses",
+        thFormat: "Format", thSizes: "Sheet size, mm", thThickness: "Thickness, mm",
+        fmtFull1: "Full format", fmtFull2: "Full format", fmtScarf: "Scarf Joint*",
+        scarfStrong: "* Scarf Joint plywood", scarfDesc: "plywood glued out of one or more layers of scarf joint veneer. Scarf joint veneer is veneer passed the edge milling across the fibers while applying glue to one of the chamfers, glued together in continuous type veneer, and cut to any length needed.",
+        gradesTitle: "Export grades (B, BB, CP, C) — TU 5511-009-05807233-2017",
+        gradeBest: "Premium", gradeHigh: "High", gradeStd: "Standard", gradeEco: "Economy",
+        gradeBDesc: "Highest export grade: clean face, minimal knots, suitable for painting, furniture and finishing.",
+        gradeBBDesc: "High export grade with small, limited knots and repairs; widely used in furniture and construction.",
+        gradeCPDesc: "Standard export grade with visible knots and repairs; for construction, formwork, packaging and rough work.",
+        gradeCDesc: "Economy grade with open knots and repairs; suitable for hidden structures, crating and industrial use.",
+        briqEyebrow: "Fuel Briquettes", briqTitle: "RUF-style birch fuel briquettes",
+        briqDesc: "Compressed solid fuel made from sawdust, wood shavings and veneer chips, bonded together under high pressure and temperature without any chemical additives. The compression creates dense, uniform blocks with consistent shape.",
+        briqCompTitle: "Composition", briqCompVal: "100% birch",
+        briqFeat1: "Compact and easy to store — uniform shape, easier to stack than firewood.",
+        briqFeat2: "Consistent quality — stable characteristics from batch to batch.",
+        briqFeat3: "Environmentally friendly fuel source.",
+        briqCta: "Request Briquettes Quote",
+        briqVisualLabel: "RUF-style rectangular bricks · 12 pcs / 10 kg pack",
+        briqAshLabel: "Ash content", briqMoistLabel: "Moisture content", briqCalLabel: "Calorific value",
+        briqPackLabel: "Packaging", briqPackVal: "12 briquettes / 10 kg (±10%)",
+        briqPalletLabel: "Pallet", briqPalletVal: "96 packs = 0.96 t",
+        briqAppsTitle: "Applications", briqAppsDesc: "Solid-fuel boilers, brick / metal / sauna stoves, fireplaces, picnics, fishing and camping, kazan stoves, industrial steam boilers.",
+        boardEyebrow: "Cardboard", boardTitle: "KAMA and linerboard cardboard",
+        boardDesc: "Cardboard for food and pharma packaging, laminating, corrugated boxes and industrial converting.",
+        board1Desc: "Coated folding boxboard for food, pharmaceutical and cosmetic packaging. Density 170–380 g/m², rolls and sheets.",
+        board2Desc: "High-strength and high-brightness board for demanding packaging, lamination and printing.",
+        board3Desc: "Kraft liner and testliner for corrugated boxes and industrial packaging. Rolls and sheets, 190–380 g/m².",
+        logTitle: "Logistics and Terms", logDesc: "We supply worldwide. Delivery terms, lead times and pricing are determined individually for each customer and each batch.",
+        log1T: "Geography", log1V: "Worldwide delivery",
+        log2T: "Payment", log2V: "Prepayment",
+        log3T: "Terms & lead time", log3V: "Individual per batch",
+        log4T: "Production", log4V: "Waste-free cycle: plywood, cardboard, briquettes",
+        formEyebrow: "Inquiry", formTitle: "Request a price for your batch",
+        formDesc: "Fill in the product parameters below. We will reply with an individual offer, lead time and delivery terms.",
+        formNote1: "Required fields:", formNote1v: "product, thickness, interior/exterior, sanded/unsanded, sheet size, volume, number of sheets.",
+        formNote2: "Response:", formNote2v: "by email, WhatsApp, Telegram or WeChat.",
+        fProduct: "Product *", fThickness: "Thickness *", fUse: "Interior / Exterior *", fSurface: "Sanded / Unsanded *",
+        fSize: "Sheet size *", fVolume: "Volume (m³ / tonnes) *", fSheets: "Number of sheets *",
+        fGrade: "Grade (for plywood)", fName: "Your name *", fContact: "Email / Phone / Messenger *",
+        fCountry: "Destination country / port", fMessage: "Additional message", fSubmit: "Send Inquiry",
+        optPlywood: "Plywood", optBriq: "Fuel Briquettes", optBoard: "Cardboard",
+        optInt: "Interior (Int.) — water-resistant", optExt: "Exterior (Ext.) — enhanced water resistivity", optNA: "N/A (briquettes / cardboard)",
+        optSanded: "Sanded", optUnsanded: "Unsanded", optNA2: "N/A",
+        optSize1: "1525 × 1525 mm", optSize2: "1830 × 1525 mm", optSize3: "1525 × 2440 mm", optSize4: "1525 × 3050 mm",
+        optSize5: "Scarf Joint 2440 × 1525 mm", optSize6: "Scarf Joint 2950 × 1525 mm", optSize7: "Scarf Joint 3050 × 1525 mm", optNA3: "N/A", optNA4: "N/A",
+        phThickness: "e.g. 6, 9, 12, 15, 18, 21 mm", phVolume: "e.g. 50 m³ or 20 t", phSheets: "e.g. 1200",
+        contactsTitle: "Contacts", cPhones: "Phones", cEmail: "Email", cMessengers: "WhatsApp / Telegram / WeChat",
+        cAddress: "Legal address", cAddressVal: "197760, Saint Petersburg, Kronstadt, Lenin Ave., 12",
+        footerNote: "Plywood, cardboard and RUF birch fuel briquettes. Worldwide delivery, prepayment, individual terms.",
+        footerRights: "© 2026 KMA Trade. All rights reserved.",
+        formSuccess: "Thank you! Your inquiry has been prepared. We will contact you shortly."
+      },
+      ru: {
+        companyShort: "ООО «Кронштадтское Морское Агентство»",
+        companySub: "Фанера · Картон · Топливные брикеты",
+        companyFull: "ООО «Кронштадтское Морское Агентство»",
+        navProducts: "Продукция", navPlywood: "Фанера", navBriquettes: "Брикеты",
+        navCardboard: "Картон", navLogistics: "Логистика", navContacts: "Контакты",
+        ctaPrice: "Запросить цену",
+        heroBadge: "Безотходное производство · Доставка по всему миру",
+        heroTitle: "Российская фанера, картон и топливные брикеты RUF из 100% берёзы",
+        heroDesc: "Кронштадтское Морское Агентство поставляет фанеру экспортного качества, картон и прессованные топливные брикеты из опилок, стружки и шпона без химических добавок. Условия индивидуальны под каждую партию, предоплата, доставка по всему миру.",
+        heroBtnPlywood: "Смотреть фанеру", heroBtnBriquettes: "Топливные брикеты", heroBtnInquiry: "Отправить запрос",
+        statThickness: "Диапазон толщин фанеры", statBirch: "Берёзовые брикеты",
+        statCalorific: "ккал/кг теплотворность", statAsh: "Зольность",
+        productsTitle: "Наша продукция", productsDesc: "Три основных направления поставок из России клиентам по всему миру.",
+        cardPlyTitle: "Фанера", cardPlyDesc: "Внутренняя (Int.) — водостойкая и наружная (Ext.) — повышенной водостойкости. Сорта B, BB, CP, C. Полные форматы и Scarf Joint.",
+        cardBriqTitle: "Топливные брикеты", cardBriqDesc: "Прессованные брикеты формата RUF из 100% берёзовых опилок и шпона. Упаковка 10 кг, паллета 0,96 т.",
+        cardBoardTitle: "Картон", cardBoardDesc: "KAMA FBB, Pharma, Strong, Bright и linerboard. Плотность 170–380 г/м², рулоны и листы.",
+        learnMore: "Подробнее →",
+        plyEyebrow: "Каталог фанеры", plyTitle: "Фанера производства Севера России",
+        plyDesc: "Два класса водостойкости и четыре экспортных сорта в соответствии с ТУ 5511-009-05807233-2017.",
+        plyCta: "Запросить цену на фанеру",
+        plyIntTitle: "Interior (Int.) — водостойкая фанера",
+        plyIntDesc: "Подходит для внутренних работ с умеренными требованиями к влагостойкости: мебель, отделка, упаковка.",
+        plyExtTitle: "Exterior (Ext.) — повышенная водостойкость",
+        plyExtDesc: "Фанера повышенной водостойкости для строительства, опалубки, наружных и влажных условий.",
+        sizesTitle: "Размеры и толщины",
+        thFormat: "Формат", thSizes: "Размер листа, мм", thThickness: "Толщина, мм",
+        fmtFull1: "Полный формат", fmtFull2: "Полный формат", fmtScarf: "Scarf Joint*",
+        scarfStrong: "* Фанера Scarf Joint", scarfDesc: "фанера, склеенная из одного или нескольких слоёв шпона с соединением «на ус». Шпон с соединением «на ус» — шпон, прошедший фрезеровку кромки поперёк волокон с нанесением клея на одну из фасок, склеенный в непрерывный шпон и нарезанный на нужную длину.",
+        gradesTitle: "Экспортные сорта (B, BB, CP, C) — ТУ 5511-009-05807233-2017",
+        gradeBest: "Премиум", gradeHigh: "Высокий", gradeStd: "Стандарт", gradeEco: "Эконом",
+        gradeBDesc: "Высший экспортный сорт: чистая лицевая поверхность, минимум сучков, под покраску, мебель и отделку.",
+        gradeBBDesc: "Высокий экспортный сорт с мелкими ограниченными сучками и вставками; мебель и строительство.",
+        gradeCPDesc: "Стандартный экспортный сорт с видимыми сучками и вставками; строительство, опалубка, упаковка.",
+        gradeCDesc: "Эконом-сорт с открытыми сучками и вставками; скрытые конструкции, тара, промышленное применение.",
+        briqEyebrow: "Топливные брикеты", briqTitle: "Берёзовые топливные брикеты RUF",
+        briqDesc: "Прессованное твёрдое топливо из опилок, стружки и отходов шпона, склеенное высокой температурой и давлением без химических добавок. Прессование создаёт плотные однородные блоки стабильной формы.",
+        briqCompTitle: "Состав", briqCompVal: "100% берёза",
+        briqFeat1: "Компактны и удобны в хранении — одинаковая форма, удобнее дров в укладке.",
+        briqFeat2: "Стабильное качество — характеристики не меняются от партии к партии.",
+        briqFeat3: "Экологически чистое топливо.",
+        briqCta: "Запросить цену на брикеты",
+        briqVisualLabel: "Прямоугольные брикеты RUF · 12 шт / упаковка 10 кг",
+        briqAshLabel: "Зольность", briqMoistLabel: "Влажность", briqCalLabel: "Теплотворность",
+        briqPackLabel: "Упаковка", briqPackVal: "12 брикетов / 10 кг (±10%)",
+        briqPalletLabel: "Паллета", briqPalletVal: "96 упаковок = 0,96 т",
+        briqAppsTitle: "Применение", briqAppsDesc: "Твердотопливные котлы, кирпичные / металлические / банные печи, камины, пикники, рыбалка и кемпинг, казаны, промышленные паровые котлы.",
+        boardEyebrow: "Картон", boardTitle: "Картон KAMA и linerboard",
+        boardDesc: "Картон для пищевой и фармацевтической упаковки, ламинации, гофрокоробов и промышленной переработки.",
+        board1Desc: "Мелованный картон для пищевой, фармацевтической и косметической упаковки. Плотность 170–380 г/м², рулоны и листы.",
+        board2Desc: "Высокопрочный и высокобелый картон для требовательной упаковки, ламинации и печати.",
+        board3Desc: "Крафт-лайнер и тест-лайнер для гофрокоробов и промышленной упаковки. Рулоны и листы, 190–380 г/м².",
+        logTitle: "Логистика и условия", logDesc: "Поставляем по всему миру. Условия поставки, сроки и цены определяются индивидуально под каждого клиента и каждую партию.",
+        log1T: "География", log1V: "Доставка по всему миру",
+        log2T: "Оплата", log2V: "Предоплата",
+        log3T: "Условия и сроки", log3V: "Индивидуально под партию",
+        log4T: "Производство", log4V: "Безотходный цикл: фанера, картон, брикеты",
+        formEyebrow: "Запрос", formTitle: "Запросите цену под вашу партию",
+        formDesc: "Заполните параметры продукции ниже. Мы ответим индивидуальным предложением, сроком и условиями доставки.",
+        formNote1: "Обязательные поля:", formNote1v: "продукт, толщина, для внутренних/наружных работ, шлифованная/нешлифованная, размер листа, объём, количество листов.",
+        formNote2: "Ответ:", formNote2v: "по email, WhatsApp, Telegram или WeChat.",
+        fProduct: "Продукт *", fThickness: "Толщина *", fUse: "Внутренние / наружные *", fSurface: "Шлифованная / нешлифованная *",
+        fSize: "Размер листа *", fVolume: "Объём (м³ / тонны) *", fSheets: "Количество листов *",
+        fGrade: "Сорт (для фанеры)", fName: "Ваше имя *", fContact: "Email / телефон / мессенджер *",
+        fCountry: "Страна / порт назначения", fMessage: "Дополнительное сообщение", fSubmit: "Отправить запрос",
+        optPlywood: "Фанера", optBriq: "Топливные брикеты", optBoard: "Картон",
+        optInt: "Interior (Int.) — водостойкая", optExt: "Exterior (Ext.) — повышенная водостойкость", optNA: "Н/Д (брикеты / картон)",
+        optSanded: "Шлифованная", optUnsanded: "Нешлифованная", optNA2: "Н/Д",
+        optSize1: "1525 × 1525 мм", optSize2: "1830 × 1525 мм", optSize3: "1525 × 2440 мм", optSize4: "1525 × 3050 мм",
+        optSize5: "Scarf Joint 2440 × 1525 мм", optSize6: "Scarf Joint 2950 × 1525 мм", optSize7: "Scarf Joint 3050 × 1525 мм", optNA3: "Н/Д", optNA4: "Н/Д",
+        phThickness: "напр. 6, 9, 12, 15, 18, 21 мм", phVolume: "напр. 50 м³ или 20 т", phSheets: "напр. 1200",
+        contactsTitle: "Контакты", cPhones: "Телефоны", cEmail: "Email", cMessengers: "WhatsApp / Telegram / WeChat",
+        cAddress: "Юридический адрес", cAddressVal: "197760, Санкт-Петербург, г. Кронштадт, пр. Ленина, д. 12",
+        footerNote: "Фанера, картон и берёзовые топливные брикеты RUF. Доставка по всему миру, предоплата, индивидуальные условия.",
+        footerRights: "© 2026 KMA Trade. Все права защищены.",
+        formSuccess: "Спасибо! Запрос сформирован. Мы свяжемся с вами в ближайшее время."
+      },
+      zh: {
+        companyShort: "喀琅施塔得海事代理有限责任公司",
+        companySub: "胶合板 · 纸板 · 燃料压块",
+        companyFull: "喀琅施塔得海事代理有限责任公司",
+        navProducts: "产品", navPlywood: "胶合板", navBriquettes: "燃料压块",
+        navCardboard: "纸板", navLogistics: "物流", navContacts: "联系方式",
+        ctaPrice: "获取报价",
+        heroBadge: "无废生产 · 全球配送",
+        heroTitle: "俄罗斯胶合板、纸板及100%白桦RUF燃料压块",
+        heroDesc: "喀琅施塔得海事代理有限责任公司供应出口级胶合板、纸板以及由锯末、刨花和单板废料制成的压缩燃料压块，不含任何化学添加剂。条款按每批货单独确定，预付款，全球配送。",
+        heroBtnPlywood: "查看胶合板", heroBtnBriquettes: "燃料压块", heroBtnInquiry: "发送询价",
+        statThickness: "胶合板厚度范围", statBirch: "白桦燃料压块",
+        statCalorific: "千卡/千克 热值", statAsh: "灰分",
+        productsTitle: "我们的产品", productsDesc: "来自俄罗斯、面向全球客户的三大核心产品线。",
+        cardPlyTitle: "胶合板", cardPlyDesc: "室内(Int.)耐水胶合板和室外(Ext.)增强耐水胶合板。等级B、BB、CP、C。标准规格及Scarf Joint。",
+        cardBriqTitle: "燃料压块", cardBriqDesc: "RUF型压缩块，100%白桦锯末和单板废料。10公斤包装，0.96吨/托盘。",
+        cardBoardTitle: "纸板", cardBoardDesc: "KAMA FBB、Pharma、Strong、Bright及挂面纸板。密度170–380克/平方米，卷筒和片材。",
+        learnMore: "了解更多 →",
+        plyEyebrow: "胶合板目录", plyTitle: "俄罗斯北部生产的胶合板",
+        plyDesc: "两种耐水等级和四个出口等级，符合TU 5511-009-05807233-2017标准。",
+        plyCta: "索取胶合板报价",
+        plyIntTitle: "室内(Int.) — 耐水胶合板",
+        plyIntDesc: "适用于中等防潮要求的室内用途：家具、室内装修、包装。",
+        plyExtTitle: "室外(Ext.) — 增强耐水性",
+        plyExtDesc: "增强耐水性胶合板，适用于建筑、模板、户外及高湿度环境。",
+        sizesTitle: "尺寸与厚度",
+        thFormat: "规格", thSizes: "板材尺寸，毫米", thThickness: "厚度，毫米",
+        fmtFull1: "标准规格", fmtFull2: "标准规格", fmtScarf: "Scarf Joint*",
+        scarfStrong: "* Scarf Joint胶合板", scarfDesc: "由一层或多层斜面搭接单板胶合而成的胶合板。斜面搭接单板是指沿木纤维横向铣边并在一个斜面上涂胶，拼接成连续单板后按所需长度裁切。",
+        gradesTitle: "出口等级 (B, BB, CP, C) — TU 5511-009-05807233-2017",
+        gradeBest: "优质", gradeHigh: "高", gradeStd: "标准", gradeEco: "经济",
+        gradeBDesc: "最高出口等级：板面洁净，节疤极少，适合涂装、家具和装饰。",
+        gradeBBDesc: "高出口等级，允许少量小节疤和修补；广泛用于家具和建筑。",
+        gradeCPDesc: "标准出口等级，允许可见节疤和修补；用于建筑、模板、包装和粗加工。",
+        gradeCDesc: "经济等级，允许开放节疤和修补；适用于隐蔽结构、包装箱和工业用途。",
+        briqEyebrow: "燃料压块", briqTitle: "RUF型白桦燃料压块",
+        briqDesc: "由锯末、刨花和单板废料在高温高压下压缩而成，不含任何化学添加剂。压缩工艺形成密度均匀、形状稳定的块体。",
+        briqCompTitle: "成分", briqCompVal: "100% 白桦",
+        briqFeat1: "紧凑易储存 — 形状统一，比木柴更易堆放。",
+        briqFeat2: "质量稳定 — 批次间特性保持一致。",
+        briqFeat3: "环保燃料来源。",
+        briqCta: "索取燃料压块报价",
+        briqVisualLabel: "RUF型矩形压块 · 12块 / 10公斤包装",
+        briqAshLabel: "灰分", briqMoistLabel: "含水率", briqCalLabel: "热值",
+        briqPackLabel: "包装", briqPackVal: "12块 / 10公斤 (±10%)",
+        briqPalletLabel: "托盘", briqPalletVal: "96包 = 0.96吨",
+        briqAppsTitle: "应用", briqAppsDesc: "固体燃料锅炉、砖炉/金属炉/桑拿炉、壁炉、野餐、钓鱼露营、哈萨克锅灶、工业蒸汽锅炉。",
+        boardEyebrow: "纸板", boardTitle: "KAMA及挂面纸板",
+        boardDesc: "用于食品和医药包装、覆膜、瓦楞纸箱及工业加工。",
+        board1Desc: "涂布折叠纸盒板，用于食品、医药和化妆品包装。密度170–380克/平方米，卷筒和片材。",
+        board2Desc: "高强高白纸板，适用于高要求包装、覆膜和印刷。",
+        board3Desc: "牛皮挂面纸和仿牛皮挂面纸，用于瓦楞纸箱和工业包装。卷筒和片材，190–380克/平方米。",
+        logTitle: "物流与条款", logDesc: "我们面向全球供货。交货条款、交期和价格按每个客户及每批货单独确定。",
+        log1T: "覆盖范围", log1V: "全球配送",
+        log2T: "付款", log2V: "预付款",
+        log3T: "条款与交期", log3V: "按批次单独确定",
+        log4T: "生产", log4V: "无废循环：胶合板、纸板、压块",
+        formEyebrow: "询价", formTitle: "为您的批次索取报价",
+        formDesc: "请填写以下产品参数。我们将回复单独报价、交期和交货条款。",
+        formNote1: "必填字段：", formNote1v: "产品、厚度、室内/室外、砂光/未砂光、板材尺寸、数量、张数。",
+        formNote2: "回复方式：", formNote2v: "电子邮件、WhatsApp、Telegram或微信。",
+        fProduct: "产品 *", fThickness: "厚度 *", fUse: "室内/室外 *", fSurface: "砂光/未砂光 *",
+        fSize: "板材尺寸 *", fVolume: "数量（立方米/吨）*", fSheets: "张数 *",
+        fGrade: "等级（胶合板）", fName: "您的姓名 *", fContact: "邮箱/电话/即时通讯 *",
+        fCountry: "目的国/港口", fMessage: "补充信息", fSubmit: "发送询价",
+        optPlywood: "胶合板", optBriq: "燃料压块", optBoard: "纸板",
+        optInt: "室内(Int.) — 耐水", optExt: "室外(Ext.) — 增强耐水性", optNA: "不适用（压块/纸板）",
+        optSanded: "砂光", optUnsanded: "未砂光", optNA2: "不适用",
+        optSize1: "1525 × 1525 毫米", optSize2: "1830 × 1525 毫米", optSize3: "1525 × 2440 毫米", optSize4: "1525 × 3050 毫米",
+        optSize5: "Scarf Joint 2440 × 1525 毫米", optSize6: "Scarf Joint 2950 × 1525 毫米", optSize7: "Scarf Joint 3050 × 1525 毫米", optNA3: "不适用", optNA4: "不适用",
+        phThickness: "例如 6, 9, 12, 15, 18, 21 毫米", phVolume: "例如 50立方米或20吨", phSheets: "例如 1200",
+        contactsTitle: "联系方式", cPhones: "电话", cEmail: "邮箱", cMessengers: "WhatsApp / Telegram / 微信",
+        cAddress: "法定地址", cAddressVal: "197760, 圣彼得堡, 喀琅施塔得, 列宁大街12号",
+        footerNote: "胶合板、纸板和RUF白桦燃料压块。全球配送，预付款，条款单独确定。",
+        footerRights: "© 2026 KMA Trade. 保留所有权利。",
+        formSuccess: "谢谢！您的询价已生成，我们将尽快与您联系。"
+      },
+      ar: {
+        companyShort: "شركة كرونشتادت للوكالات البحرية",
+        companySub: "خشب رقائقي · كرتون · قوالب وقود",
+        companyFull: "شركة كرونشتادت للوكالات البحرية",
+        navProducts: "المنتجات", navPlywood: "الخشب الرقائقي", navBriquettes: "قوالب الوقود",
+        navCardboard: "الكرتون", navLogistics: "اللوجستيات", navContacts: "اتصل بنا",
+        ctaPrice: "طلب السعر",
+        heroBadge: "إنتاج بلا نفايات · توصيل عالمي",
+        heroTitle: "خشب رقائقي روسي وكرتون وقوالب وقود RUF من خشب البتولا 100%",
+        heroDesc: "تورّد شركة كرونشتادت للوكالات البحرية خشباً رقائقياً بدرجة تصدير وكرتوناً وقوالب وقود مضغوطة من نشارة الخشب والرقائق وقشور القشرة بدون أي إضافات كيميائية. الشروط تُحدَّد لكل دفعة، الدفع مقدماً، والتوصيل لجميع أنحاء العالم.",
+        heroBtnPlywood: "استكشف الخشب الرقائقي", heroBtnBriquettes: "قوالب الوقود", heroBtnInquiry: "إرسال استفسار",
+        statThickness: "نطاق سماكة الخشب الرقائقي", statBirch: "قوالب البتولا",
+        statCalorific: "كيلو كالوري/كغ القيمة الحرارية", statAsh: "نسبة الرماد",
+        productsTitle: "منتجاتنا", productsDesc: "ثلاثة خطوط منتجات رئيسية تُورَّد من روسيا لعملاء حول العالم.",
+        cardPlyTitle: "الخشب الرقائقي", cardPlyDesc: "داخلي (Int.) مقاوم للماء وخارجي (Ext.) بمقاومة ماء معززة. الدرجات B، BB، CP، C. مقاسات كاملة وScarf Joint.",
+        cardBriqTitle: "قوالب الوقود", cardBriqDesc: "قوالب مضغوطة بأسلوب RUF من نشارة وقشور بتولا 100%. عبوات 10 كغ، منصة 0.96 طن.",
+        cardBoardTitle: "الكرتون", cardBoardDesc: "KAMA FBB وPharma وStrong وBright وكرتون linerboard. الكثافة 170–380 غ/م²، لفات وألواح.",
+        learnMore: "اعرف المزيد ←",
+        plyEyebrow: "كتالوج الخشب الرقائقي", plyTitle: "خشب رقائقي مُنتَج في شمال روسيا",
+        plyDesc: "فئتان لمقاومة الرطوبة وأربع درجات تصدير وفق المواصفة TU 5511-009-05807233-2017.",
+        plyCta: "طلب عرض سعر للخشب الرقائقي",
+        plyIntTitle: "داخلي (Int.) — خشب رقائقي مقاوم للماء",
+        plyIntDesc: "مناسب للاستخدامات الداخلية ذات متطلبات الرطوبة المعتدلة: الأثاث، التشطيبات الداخلية، التغليف.",
+        plyExtTitle: "خارجي (Ext.) — مقاومة ماء معززة",
+        plyExtDesc: "خشب رقائقي بمقاومة ماء معززة للبناء والقوالب والاستخدامات الخارجية والرطبة.",
+        sizesTitle: "المقاسات والسماكات",
+        thFormat: "الصيغة", thSizes: "مقاس اللوح، مم", thThickness: "السماكة، مم",
+        fmtFull1: "مقاس كامل", fmtFull2: "مقاس كامل", fmtScarf: "Scarf Joint*",
+        scarfStrong: "* خشب Scarf Joint الرقائقي", scarfDesc: "خشب رقائقي ملصوق من طبقة أو أكثر من قشرة الوصل المائل. قشرة الوصل المائل هي قشرة تُطحن حافتها عرضياً عبر الألياف مع وضع الغراء على أحد الشطبين، وتُلصق معاً كقشرة متصلة ثم تُقطع بالطول المطلوب.",
+        gradesTitle: "درجات التصدير (B, BB, CP, C) — TU 5511-009-05807233-2017",
+        gradeBest: "ممتاز", gradeHigh: "عالي", gradeStd: "قياسي", gradeEco: "اقتصادي",
+        gradeBDesc: "أعلى درجة تصدير: وجه نظيف، عقد قليلة جداً، مناسب للدهان والأثاث والتشطيب.",
+        gradeBBDesc: "درجة تصدير عالية بعقد صغيرة محدودة وإصلاحات؛ تُستخدم في الأثاث والبناء.",
+        gradeCPDesc: "درجة تصدير قياسية بعقد ظاهرة وإصلاحات؛ للبناء والقوالب والتغليف والأعمال الخشنة.",
+        gradeCDesc: "درجة اقتصادية بعقد مفتوحة وإصلاحات؛ للهياكل المخفية والصناديق والاستخدام الصناعي.",
+        briqEyebrow: "قوالب الوقود", briqTitle: "قوالب وقود البتولا بأسلوب RUF",
+        briqDesc: "وقود صلب مضغوط من نشارة الخشب والرقائق وقشور القشرة، يُمزج تحت ضغط وحرارة عاليين دون أي إضافات كيميائية. تُنتج عملية الضغط كتلاً كثيفة موحدة ذات شكل ثابت.",
+        briqCompTitle: "التركيب", briqCompVal: "100% بتولا",
+        briqFeat1: "مدمجة وسهلة التخزين — شكل موحد وأسهل في التكديس من الحطب.",
+        briqFeat2: "جودة ثابتة — خصائص مستقرة من دفعة لأخرى.",
+        briqFeat3: "مصدر وقود صديق للبيئة.",
+        briqCta: "طلب عرض سعر لقوالب الوقود",
+        briqVisualLabel: "قوالب مستطيلة بأسلوب RUF · 12 قطعة / عبوة 10 كغ",
+        briqAshLabel: "نسبة الرماد", briqMoistLabel: "نسبة الرطوبة", briqCalLabel: "القيمة الحرارية",
+        briqPackLabel: "التغليف", briqPackVal: "12 قالباً / 10 كغ (±10%)",
+        briqPalletLabel: "المنصة", briqPalletVal: "96 عبوة = 0.96 طن",
+        briqAppsTitle: "الاستخدامات", briqAppsDesc: "غلايات الوقود الصلب، مواقد الطوب/المعدن/الساونا، مدافئ، رحلات ونزهات وصيد، مواقد الكازان، غلايات البخار الصناعية.",
+        boardEyebrow: "الكرتون", boardTitle: "كرتون KAMA وlinerboard",
+        boardDesc: "كرتون لتغليف الأغذية والأدوية والتفضيل والصناديق المموجة والتحويل الصناعي.",
+        board1Desc: "كرتون مطلي للصناديق لتغليف الأغذية والأدوية ومستحضرات التجميل. الكثافة 170–380 غ/م²، لفات وألواح.",
+        board2Desc: "كرتون عالي القوة والسطوع للتغليف المتطلب والتفضيل والطباعة.",
+        board3Desc: "كرافت لاينر وتست لاينر للصناديق المموجة والتغليف الصناعي. لفات وألواح، 190–380 غ/م².",
+        logTitle: "اللوجستيات والشروط", logDesc: "نورّد لجميع أنحاء العالم. شروط التسليم ومدد التنفيذ والأسعار تُحدَّد بشكل فردي لكل عميل ولكل دفعة.",
+        log1T: "النطاق الجغرافي", log1V: "توصيل عالمي",
+        log2T: "الدفع", log2V: "دفع مقدم",
+        log3T: "الشروط والمدة", log3V: "فردية لكل دفعة",
+        log4T: "الإنتاج", log4V: "دورة بلا نفايات: خشب رقائقي، كرتون، قوالب",
+        formEyebrow: "استفسار", formTitle: "اطلب سعراً لدفعتك",
+        formDesc: "املأ معايير المنتج أدناه. سنرد بعرض فردي ومدة تنفيذ وشروط تسليم.",
+        formNote1: "الحقول الإلزامية:", formNote1v: "المنتج، السماكة، داخلي/خارجي، مصنفر/غير مصنفر، مقاس اللوح، الحجم، عدد الألواح.",
+        formNote2: "الرد:", formNote2v: "عبر البريد الإلكتروني أو واتساب أو تيليجرام أو ويتشات.",
+        fProduct: "المنتج *", fThickness: "السماكة *", fUse: "داخلي / خارجي *", fSurface: "مصنفر / غير مصنفر *",
+        fSize: "مقاس اللوح *", fVolume: "الحجم (م³ / أطنان) *", fSheets: "عدد الألواح *",
+        fGrade: "الدرجة (للخشب الرقائقي)", fName: "اسمك *", fContact: "البريد / الهاتف / المراسلة *",
+        fCountry: "بلد / ميناء الوصول", fMessage: "رسالة إضافية", fSubmit: "إرسال الاستفسار",
+        optPlywood: "خشب رقائقي", optBriq: "قوالب وقود", optBoard: "كرتون",
+        optInt: "داخلي (Int.) — مقاوم للماء", optExt: "خارجي (Ext.) — مقاومة ماء معززة", optNA: "غير منطبق (قوالب / كرتون)",
+        optSanded: "مصنفر", optUnsanded: "غير مصنفر", optNA2: "غير منطبق",
+        optSize1: "1525 × 1525 مم", optSize2: "1830 × 1525 مم", optSize3: "1525 × 2440 مم", optSize4: "1525 × 3050 مم",
+        optSize5: "Scarf Joint 2440 × 1525 مم", optSize6: "Scarf Joint 2950 × 1525 مم", optSize7: "Scarf Joint 3050 × 1525 مم", optNA3: "غير منطبق", optNA4: "غير منطبق",
+        phThickness: "مثال: 6، 9، 12، 15، 18، 21 مم", phVolume: "مثال: 50 م³ أو 20 طن", phSheets: "مثال: 1200",
+        contactsTitle: "اتصل بنا", cPhones: "الهواتف", cEmail: "البريد الإلكتروني", cMessengers: "واتساب / تيليجرام / ويتشات",
+        cAddress: "العنوان القانوني", cAddressVal: "197760، سانت بطرسبرغ، كرونشتادت، جادة لينين 12",
+        footerNote: "خشب رقائقي وكرتون وقوالب وقود بتولا RUF. توصيل عالمي، دفع مقدم، شروط فردية.",
+        footerRights: "© 2026 KMA Trade. جميع الحقوق محفوظة.",
+        formSuccess: "شكراً لك! تم تجهيز استفسارك وسنتواصل معك قريباً."
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang] && translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    function submitInquiry(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const status = document.getElementById('formStatus');
+
+      const summary = [
+        `Product: ${fd.get('product')}`,
+        `Thickness: ${fd.get('thickness')}`,
+        `Use: ${fd.get('use')}`,
+        `Surface: ${fd.get('surface')}`,
+        `Sheet size: ${fd.get('size')}`,
+        `Volume: ${fd.get('volume')}`,
+        `Number of sheets: ${fd.get('sheets')}`,
+        `Grade: ${fd.get('grade')}`,
+        `Name: ${fd.get('name')}`,
+        `Contact: ${fd.get('contact')}`,
+        `Destination: ${fd.get('destination') || '-'}`,
+        `Message: ${fd.get('message') || '-'}`
+      ].join('\n');
+
+      console.log('INQUIRY SUMMARY:\n' + summary);
+
+      status.textContent = translations[currentLang].formSuccess;
+      status.classList.remove('hidden');
+      form.reset();
+
+      // Optional: open mailto with prepared inquiry
+      // const subject = encodeURIComponent('KMA Trade Inquiry');
+      // const body = encodeURIComponent(summary);
+      // window.location.href = `mailto:kronagent@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // Init
+    setLang('en');
+  </script>
+</body>
+</html>

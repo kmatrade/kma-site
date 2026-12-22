@@ -38,7 +38,6 @@
     html[lang="ar"] body { font-family: 'Cairo', sans-serif; }
     html[lang="zh"] body { font-family: 'Noto Sans SC', sans-serif; }
 
-    /* Plywood SVG texture backgrounds */
     .ply-b1 {
       background-color: #E9D8B8;
       background-image:
@@ -82,7 +81,6 @@
     }
     html[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
     .lang-btn.active { background-color: #0F766E; color: #fff; }
-    .fade-up { transition: all .25s ease; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -91,7 +89,6 @@
   <header class="sticky top-0 z-50 backdrop-blur bg-white/90 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
       <a href="#home" class="flex items-center gap-3 min-w-0">
-        <!-- SVG Logo: wave + plywood/briquette -->
         <svg class="w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="64" height="64" rx="14" fill="#0F766E"/>
           <path d="M10 40c8-7 14-7 22-1s14 6 22-1v12H10V40z" fill="#38BDF8" opacity="0.9"/>
@@ -100,7 +97,7 @@
           <rect x="33" y="13" width="14" height="14" rx="2" fill="#FCD34D" transform="rotate(7 33 13)"/>
         </svg>
         <div class="leading-tight min-w-0">
-          <div class="font-extrabold text-brand-dark text-sm sm:text-base truncate" data-i18n="companyShort">Kronstadt Maritime Agency LLC</div>
+          <div class="font-extrabold text-brand-dark text-sm sm:text-base truncate" data-i18n="companyShort">KMA Trade</div>
           <div class="text-[11px] sm:text-xs text-brand-green font-semibold tracking-wide uppercase truncate" data-i18n="companySub">Plywood · Cardboard · Fuel Briquettes</div>
         </div>
       </a>
@@ -231,7 +228,6 @@
         <a href="#inquiry" class="inline-flex px-5 py-3 rounded-xl bg-brand-green text-white font-semibold hover:bg-teal-800 transition" data-i18n="plyCta">Request Plywood Quote</a>
       </div>
 
-      <!-- Types -->
       <div class="grid md:grid-cols-2 gap-6 mb-12">
         <div class="rounded-2xl bg-white p-6 border border-slate-200 shadow-sm">
           <div class="flex items-center gap-3 mb-3">
@@ -249,7 +245,6 @@
         </div>
       </div>
 
-      <!-- Sizes & thicknesses -->
       <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden mb-12">
         <div class="p-6 border-b border-slate-200">
           <h3 class="font-bold text-lg text-brand-dark" data-i18n="sizesTitle">Sizes and thicknesses</h3>
@@ -288,7 +283,6 @@
         </div>
       </div>
 
-      <!-- Grades -->
       <h3 class="font-bold text-xl text-brand-dark mb-6" data-i18n="gradesTitle">Export grades (B, BB, CP, C) — TU 5511-009-05807233-2017</h3>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
@@ -553,8 +547,8 @@
             <textarea name="message" rows="3" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green"></textarea>
           </label>
 
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-green text-white font-bold hover:bg-teal-800 transition shadow-sm" data-i18n="fSubmit">Send Inquiry</button>
-          <p id="formStatus" class="hidden text-sm font-semibold text-teal-700 bg-teal-50 border border-teal-200 rounded-xl p-3"></p>
+          <button type="submit" id="submitBtn" class="w-full py-3.5 rounded-xl bg-brand-green text-white font-bold hover:bg-teal-800 transition shadow-sm" data-i18n="fSubmit">Send Inquiry</button>
+          <p id="formStatus" class="hidden text-sm font-semibold rounded-xl p-3"></p>
         </form>
       </div>
     </div>
@@ -579,7 +573,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6">
           <div class="text-xs font-bold uppercase text-brand-green mb-2" data-i18n="cMessengers">WhatsApp / Telegram / WeChat</div>
           <div class="space-y-1 text-sm font-semibold text-brand-dark">
-            <div>WhatsApp / Telegram: <a href="https://wa.me/79111413358" class="hover:text-brand-green">+7 911 141 33 58</a></div>
+            <div>WhatsApp / Telegram: <a href="https://wa.me/79111413358" target="_blank" rel="noopener" class="hover:text-brand-green">+7 911 141 33 58</a></div>
             <div>WeChat ID: <span class="select-all">wxid_h2ycp7cghs4d22</span></div>
           </div>
         </div>
@@ -605,7 +599,7 @@
   <script>
     const translations = {
       en: {
-        companyShort: "Kronstadt Maritime Agency LLC",
+        companyShort: "KMA Trade",
         companySub: "Plywood · Cardboard · Fuel Briquettes",
         companyFull: "Kronstadt Maritime Agency LLC",
         navProducts: "Products", navPlywood: "Plywood", navBriquettes: "Fuel Briquettes",
@@ -679,10 +673,12 @@
         cAddress: "Legal address", cAddressVal: "197760, Saint Petersburg, Kronstadt, Lenin Ave., 12",
         footerNote: "Plywood, cardboard and RUF birch fuel briquettes. Worldwide delivery, prepayment, individual terms.",
         footerRights: "© 2026 KMA Trade. All rights reserved.",
-        formSuccess: "Thank you! Your inquiry has been prepared. We will contact you shortly."
+        formSuccess: "Thank you! Your inquiry has been sent. We will contact you shortly.",
+        formSending: "Sending...",
+        formError: "Sending error. Please try again or contact us via WhatsApp/email."
       },
       ru: {
-        companyShort: "ООО «Кронштадтское Морское Агентство»",
+        companyShort: "ООО «КМА» · KMA Trade",
         companySub: "Фанера · Картон · Топливные брикеты",
         companyFull: "ООО «Кронштадтское Морское Агентство»",
         navProducts: "Продукция", navPlywood: "Фанера", navBriquettes: "Брикеты",
@@ -756,10 +752,12 @@
         cAddress: "Юридический адрес", cAddressVal: "197760, Санкт-Петербург, г. Кронштадт, пр. Ленина, д. 12",
         footerNote: "Фанера, картон и берёзовые топливные брикеты RUF. Доставка по всему миру, предоплата, индивидуальные условия.",
         footerRights: "© 2026 KMA Trade. Все права защищены.",
-        formSuccess: "Спасибо! Запрос сформирован. Мы свяжемся с вами в ближайшее время."
+        formSuccess: "Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.",
+        formSending: "Отправляем...",
+        formError: "Ошибка отправки. Попробуйте ещё раз или напишите нам в WhatsApp/на email."
       },
       zh: {
-        companyShort: "喀琅施塔得海事代理有限责任公司",
+        companyShort: "KMA Trade",
         companySub: "胶合板 · 纸板 · 燃料压块",
         companyFull: "喀琅施塔得海事代理有限责任公司",
         navProducts: "产品", navPlywood: "胶合板", navBriquettes: "燃料压块",
@@ -833,10 +831,12 @@
         cAddress: "法定地址", cAddressVal: "197760, 圣彼得堡, 喀琅施塔得, 列宁大街12号",
         footerNote: "胶合板、纸板和RUF白桦燃料压块。全球配送，预付款，条款单独确定。",
         footerRights: "© 2026 KMA Trade. 保留所有权利。",
-        formSuccess: "谢谢！您的询价已生成，我们将尽快与您联系。"
+        formSuccess: "谢谢！您的询价已发送，我们将尽快与您联系。",
+        formSending: "发送中...",
+        formError: "发送失败。请重试或通过WhatsApp/邮箱联系我们。"
       },
       ar: {
-        companyShort: "شركة كرونشتادت للوكالات البحرية",
+        companyShort: "KMA Trade",
         companySub: "خشب رقائقي · كرتون · قوالب وقود",
         companyFull: "شركة كرونشتادت للوكالات البحرية",
         navProducts: "المنتجات", navPlywood: "الخشب الرقائقي", navBriquettes: "قوالب الوقود",
@@ -910,7 +910,9 @@
         cAddress: "العنوان القانوني", cAddressVal: "197760، سانت بطرسبرغ، كرونشتادت، جادة لينين 12",
         footerNote: "خشب رقائقي وكرتون وقوالب وقود بتولا RUF. توصيل عالمي، دفع مقدم، شروط فردية.",
         footerRights: "© 2026 KMA Trade. جميع الحقوق محفوظة.",
-        formSuccess: "شكراً لك! تم تجهيز استفسارك وسنتواصل معك قريباً."
+        formSuccess: "شكراً لك! تم إرسال استفسارك وسنتواصل معك قريباً.",
+        formSending: "جارٍ الإرسال...",
+        formError: "خطأ في الإرسال. يرجى المحاولة مرة أخرى أو التواصل عبر واتساب/البريد."
       }
     };
 
@@ -946,35 +948,64 @@
       const form = e.target;
       const fd = new FormData(form);
       const status = document.getElementById('formStatus');
+      const btn = document.getElementById('submitBtn');
 
-      const summary = [
-        `Product: ${fd.get('product')}`,
-        `Thickness: ${fd.get('thickness')}`,
-        `Use: ${fd.get('use')}`,
-        `Surface: ${fd.get('surface')}`,
-        `Sheet size: ${fd.get('size')}`,
-        `Volume: ${fd.get('volume')}`,
-        `Number of sheets: ${fd.get('sheets')}`,
-        `Grade: ${fd.get('grade')}`,
-        `Name: ${fd.get('name')}`,
-        `Contact: ${fd.get('contact')}`,
-        `Destination: ${fd.get('destination') || '-'}`,
-        `Message: ${fd.get('message') || '-'}`
-      ].join('\n');
+      const payload = {
+        access_key: '00a1cbc9-ae2b-4928-9cb9-353ad8234b2d',
+        subject: 'KMA Trade Inquiry — ' + (fd.get('product') || ''),
+        from_name: 'KMA Trade Website',
+        Product: fd.get('product') || '-',
+        Thickness: fd.get('thickness') || '-',
+        'Interior / Exterior': fd.get('use') || '-',
+        'Sanded / Unsanded': fd.get('surface') || '-',
+        'Sheet size': fd.get('size') || '-',
+        Volume: fd.get('volume') || '-',
+        'Number of sheets': fd.get('sheets') || '-',
+        Grade: fd.get('grade') || '-',
+        Name: fd.get('name') || '-',
+        Contact: fd.get('contact') || '-',
+        Destination: fd.get('destination') || '-',
+        Message: fd.get('message') || '-'
+      };
 
-      console.log('INQUIRY SUMMARY:\n' + summary);
+      status.classList.add('hidden');
+      status.className = 'hidden text-sm font-semibold rounded-xl p-3';
+      btn.disabled = true;
+      const oldBtnText = btn.textContent;
+      btn.textContent = translations[currentLang].formSending || 'Sending...';
 
-      status.textContent = translations[currentLang].formSuccess;
-      status.classList.remove('hidden');
-      form.reset();
-
-      // Optional: open mailto with prepared inquiry
-      // const subject = encodeURIComponent('KMA Trade Inquiry');
-      // const body = encodeURIComponent(summary);
-      // window.location.href = `mailto:kronagent@gmail.com?subject=${subject}&body=${body}`;
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          status.textContent = translations[currentLang].formSuccess;
+          status.className = 'text-sm font-semibold text-teal-800 bg-teal-50 border border-teal-200 rounded-xl p-3';
+          status.classList.remove('hidden');
+          form.reset();
+        } else {
+          status.textContent = translations[currentLang].formError;
+          status.className = 'text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3';
+          status.classList.remove('hidden');
+        }
+      })
+      .catch(() => {
+        status.textContent = translations[currentLang].formError;
+        status.className = 'text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl p-3';
+        status.classList.remove('hidden');
+      })
+      .finally(() => {
+        btn.disabled = false;
+        btn.textContent = oldBtnText;
+      });
     }
 
-    // Init
     setLang('en');
   </script>
 </body>
